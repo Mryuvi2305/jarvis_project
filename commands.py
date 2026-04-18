@@ -1,10 +1,12 @@
 from speak import speak
 import youtube_control as yt
-
-
+import pyautogui
+import webbrowser
+import datetime
 
 def execute_command(command):
-    print("You:", command)
+    command = command.lower()
+    print("Command:", command)
 
     if "hello" in command:
         speak("Hello bhai")
@@ -20,25 +22,49 @@ def execute_command(command):
             song = "top songs"
         yt.search_video(song)
 
+    elif "search" in command:
+        speak("Searching")
+        query = command.replace("search", "").strip()
+        if query == "":
+            speak("Kya search karna hai?")
+        else:
+            webbrowser.open(f"https://www.google.com/search?q={query}")
+
+    elif "open google" in command:
+        speak("Opening Google")
+        webbrowser.open("https://www.google.com")
+
+    elif "time" in command:
+        time = datetime.datetime.now().strftime("%H:%M")
+        speak(f"Time is {time}")
+
+    elif "how are you" in command:
+        speak("Main thik hoon bhai")
+
+    elif "your name" in command:
+        speak("Mera naam Jarvis hai")
+
     elif "pause" in command:
-        speak("Pausing video")
-        yt.play_pause()
+        speak("Pausing")
+        pyautogui.press("k")
+
+    elif "mute" in command:
+        speak("Muting")
+        pyautogui.press("m")
 
     elif "next" in command:
-        speak("Playing next song")
-        yt.next_video()
+        speak("Next video")
+        pyautogui.hotkey("shift", "n")
 
     elif "previous" in command:
-        speak("Playing previous song")
-        yt.previous_video()
+        speak("Previous video")
+        pyautogui.hotkey("shift", "p")
 
-    
-    elif "mute" in command:
-        speak("Muting video")
-        yt.mute_video()
-
-    elif "exit" in command:
-        speak("Goodbye")
+    elif any(word in command for word in ["exit", "stop", "quit", "bye"]):
+        speak("Good bye bhai")
         return False
+
+    else:
+        speak("Samajh nahi aaya bhai")
 
     return True
